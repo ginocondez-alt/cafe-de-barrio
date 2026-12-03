@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
 @section('contenido')
-    <div class="flex gap-6">
-        <aside class="w-44 shrink-0 space-y-1 text-sm">
+    <div class="flex min-w-0 flex-col gap-4 sm:flex-row sm:gap-6">
+        <aside class="grid w-full grid-cols-2 gap-1 text-sm sm:w-44 sm:shrink-0 sm:grid-cols-1 sm:space-y-1">
             @php
                 $enlaces = [
                     ['admin.dashboard',        'Dashboard'],
@@ -22,7 +22,7 @@
             @endforeach
         </aside>
 
-        <section class="min-w-0 flex-1">
+        <section class="min-w-0 w-full flex-1">
             @if (session('exito'))
                 <div class="mb-4 rounded-lg bg-green-50 p-4 text-sm text-green-800">
                     {{ session('exito') }}
