@@ -3,19 +3,19 @@
 @section('titulo', 'Gestión de menú · Café de Barrio')
 
 @section('panel')
-    <div class="mb-4 flex items-center justify-between">
+    <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-            <h1 class="text-xl font-semibold">Gestión de menú</h1>
+            <h1 class="text-xl sm:text-2xl font-semibold">Gestión de menú</h1>
             <p class="text-xs text-neutral-500">{{ $productos->count() }} productos</p>
         </div>
         <a href="{{ route('admin.productos.create') }}"
-           class="rounded-lg bg-black px-4 py-2 text-sm text-white">+ Nuevo producto</a>
+           class="w-full rounded-lg bg-black px-4 py-2 text-center text-sm text-white sm:w-auto">+ Nuevo producto</a>
     </div>
 
-    <form method="GET" class="mb-4 flex gap-2">
+    <form method="GET" class="mb-4 flex flex-col gap-2 sm:flex-row">
         <input type="text" name="buscar" value="{{ request('buscar') }}" placeholder="Buscar producto..."
-               class="flex-1 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-neutral-900">
-        <select name="categoria" class="rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm">
+               class="min-w-0 flex-1 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-neutral-900">
+        <select name="categoria" class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm sm:w-auto">
             <option value="">Todas las categorías</option>
             @foreach ($categorias as $categoria)
                 <option value="{{ $categoria->id }}" @selected(request('categoria') == $categoria->id)>
@@ -23,11 +23,11 @@
                 </option>
             @endforeach
         </select>
-        <button type="submit" class="rounded-lg bg-black px-4 py-2 text-sm text-white">Filtrar</button>
+        <button type="submit" class="w-full rounded-lg bg-black px-4 py-2 text-sm text-white sm:w-auto">Filtrar</button>
     </form>
 
-    <div class="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-        <table class="w-full text-sm">
+    <div class="overflow-x-auto rounded-2xl border border-neutral-200 bg-white">
+        <table class="w-full min-w-[650px] text-sm">
             <thead class="bg-neutral-50 text-left text-xs uppercase text-neutral-500">
                 <tr>
                     <th class="px-4 py-3">Nombre</th>
