@@ -9,7 +9,7 @@
     </div>
 
     <div class="overflow-x-auto rounded-xl border border-neutral-200 bg-white">
-        <table class="w-full text-left text-sm">
+        <table class="w-full min-w-[760px] text-left text-sm">
             <thead class="bg-neutral-100 text-neutral-600">
                 <tr>
                     <th class="px-4 py-3">Tipo</th>

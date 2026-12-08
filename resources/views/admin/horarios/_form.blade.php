@@ -10,7 +10,7 @@
     </select>
 </div>
 
-<div class="grid grid-cols-2 gap-4">
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
     <div>
         <label class="mb-1 block text-xs font-semibold">Apertura</label>
         <input type="time" name="apertura"
@@ -31,7 +31,7 @@
     Activo (si lo desmarcás, el local figura cerrado ese día)
 </label>
 
-<div class="flex gap-3">
-    <button type="submit" class="rounded-lg bg-black px-5 py-2.5 text-sm font-semibold text-white">Guardar</button>
-    <a href="{{ route('admin.horarios.index') }}" class="rounded-lg border border-neutral-300 px-5 py-2.5 text-sm">Cancelar</a>
+<div class="flex flex-col gap-2 sm:flex-row sm:gap-3">
+    <button type="submit" class="w-full rounded-lg bg-black px-5 py-2.5 text-sm font-semibold text-white sm:w-auto">Guardar</button>
+    <a href="{{ route('admin.horarios.index') }}" class="w-full rounded-lg border border-neutral-300 px-5 py-2.5 text-center text-sm sm:w-auto">Cancelar</a>
 </div>

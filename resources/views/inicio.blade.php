@@ -3,7 +3,7 @@
 @section('titulo', 'Inicio · Café de Barrio')
 
 @section('pantalla-completa')
-    <section class="relative flex min-h-[calc(100vh-64px)] items-center bg-cover bg-center"
+    <section class="relative flex min-h-[calc(100vh-56px)] items-center bg-cover bg-center sm:min-h-[calc(100vh-64px)]"
              style="background-image: url('{{ asset('img/hero-cafe.jpg') }}')">
 
         {{-- capa oscura para que el texto se lea bien --}}

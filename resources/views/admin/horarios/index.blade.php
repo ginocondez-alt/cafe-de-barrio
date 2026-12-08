@@ -3,14 +3,14 @@
 @section('titulo', 'Disponibilidad del local · Café de Barrio')
 
 @section('panel')
-    <div class="mb-4 flex items-center justify-between">
+    <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 class="text-xl font-semibold">Disponibilidad del local</h1>
         <a href="{{ route('admin.horarios.create') }}"
-           class="rounded-lg bg-black px-4 py-2 text-sm text-white">+ Agregar horario</a>
+           class="w-full rounded-lg bg-black px-4 py-2 text-center text-sm text-white sm:w-auto">+ Agregar horario</a>
     </div>
 
-    <div class="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-        <table class="w-full text-sm">
+    <div class="overflow-x-auto rounded-2xl border border-neutral-200 bg-white">
+        <table class="w-full min-w-[520px] text-sm">
             <tbody>
                 @forelse ($horarios as $horario)
                     <tr class="border-t border-neutral-100 first:border-t-0">

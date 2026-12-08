@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Producto;
 use App\Models\Categoria;
+use App\Models\Producto;
 use Illuminate\Http\Request;
 
 class ProductoController extends Controller
@@ -14,18 +14,20 @@ class ProductoController extends Controller
     public function index(Request $request)
     {
         $productos = Producto::with('categoria')
-        ->when($request->buscar, function ($query, $buscar) {
-            $query->where('nombre', 'like', "%{$buscar}%");
-        })
-        ->when($request->categoria, function ($query, $categoria) {
-            $query->where('categoria_id', $categoria);
-        })
-        ->get();
+            ->when($request->buscar, function ($query, $buscar) {
+                $query->where('nombre', 'like', "%{$buscar}%");
+            })
+            ->when($request->categoria, function ($query, $categoria) {
+                $query->where('categoria_id', $categoria);
+            })
+            ->orderBy('nombre')
+            ->paginate(6)
+            ->withQueryString();
 
-    return view('menu.index', [
-        'productos'  => $productos,
-        'categorias' => Categoria::all(),
-    ]);
+        return view('menu.index', [
+            'productos' => $productos,
+            'categorias' => Categoria::all(),
+        ]);
     }
 
     /**

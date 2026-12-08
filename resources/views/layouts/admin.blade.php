@@ -1,8 +1,10 @@
 @extends('layouts.app')
 
+@section('ancho-contenido', 'max-w-6xl')
+
 @section('contenido')
-    <div class="flex min-w-0 flex-col gap-4 sm:flex-row sm:gap-6">
-        <aside class="grid w-full grid-cols-2 gap-1 text-sm sm:w-44 sm:shrink-0 sm:grid-cols-1 sm:space-y-1">
+    <div class="flex min-w-0 flex-col gap-4 lg:flex-row lg:gap-6">
+        <aside class="grid w-full grid-cols-2 gap-1 text-sm sm:grid-cols-3 lg:w-48 lg:shrink-0 lg:grid-cols-1 lg:space-y-1">
             @php
                 $enlaces = [
                     ['admin.dashboard',        'Dashboard'],
